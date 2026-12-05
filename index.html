@@ -690,10 +690,20 @@
   .jr-h{margin:0;font-size:clamp(30px,3vw,54px);font-weight:600;line-height:1.08;letter-spacing:-0.02em;color:#0b0b0b}
   .jr-sub{margin:clamp(6px,.6vw,10px) 0 0;font-size:clamp(13px,.95vw,16px);font-weight:500;color:#111}
   .jr-ctrl{display:flex;align-items:center;gap:clamp(18px,3.4vw,56px)}
-  .jr-link{display:inline-flex;align-items:center;gap:8px;padding-bottom:3px;border-bottom:2px solid currentColor;color:#0b0b0b;font-size:clamp(13px,.95vw,16px);font-weight:600;text-decoration:none;cursor:pointer;transition:color 180ms ease}
-  .jr-link svg{width:1.05em;height:1.05em;transition:transform 220ms cubic-bezier(.2,.8,.2,1)}
+  .jr-link{position:relative;display:inline-flex;align-items:center;gap:8px;padding-bottom:5px;color:#0b0b0b;font-size:clamp(13px,.95vw,16px);font-weight:600;text-decoration:none;cursor:pointer;transition:color 260ms ease}
+  /* resting line, plus a hot-pink line that draws out over it on hover and retracts on the way out */
+  .jr-link::before,.jr-link::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px}
+  .jr-link::before{background:#0b0b0b}
+  .jr-link::after{background:var(--hot);transform:scaleX(0);transform-origin:right center;transition:transform 520ms cubic-bezier(.65,0,.35,1)}
+  .jr-link:hover::after,.jr-link:focus-visible::after{transform:scaleX(1);transform-origin:left center}
+  .jr-lt{display:inline-block;transition:transform 360ms cubic-bezier(.2,.8,.2,1)}
+  .jr-link:hover .jr-lt,.jr-link:focus-visible .jr-lt{transform:translateX(2px)}
+  .jr-ar{position:relative;display:inline-flex;width:1.05em;height:1.05em;overflow:hidden}
+  .jr-ar svg{width:100%;height:100%}
+  .jr-link:hover .jr-ar svg,.jr-link:focus-visible .jr-ar svg{animation:jrArrow 560ms cubic-bezier(.65,0,.35,1)}
+  @keyframes jrArrow{0%{transform:translateX(0)}45%{transform:translateX(120%)}46%{transform:translateX(-120%)}100%{transform:translateX(0)}}
   .jr-link:hover,.jr-link:focus-visible{color:var(--hot)}
-  .jr-link:hover svg,.jr-link:focus-visible svg{transform:translateX(3px)}
+  @media (prefers-reduced-motion:reduce){.jr-link::after,.jr-lt{transition:none}.jr-link:hover .jr-ar svg{animation:none}}
   .jr-arrows{display:flex;gap:clamp(12px,1.3vw,22px)}
   .jr-arr{display:inline-flex;align-items:center;justify-content:center;width:clamp(40px,2.9vw,50px);height:clamp(28px,2.05vw,34px);padding:0;border:1.5px solid #1a1a1a;border-radius:6px;background:transparent;color:#0b0b0b;cursor:pointer;transition:background-color 180ms ease,border-color 180ms ease,color 180ms ease,opacity 180ms ease}
   .jr-arr svg{width:58%;height:58%}
@@ -1014,7 +1024,7 @@
           <p class="jr-sub">Stay in the loop on updates, news, stories and more.</p>
         </div>
         <div class="jr-ctrl">
-          <a class="jr-link" href="#journal">Read our journal<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a>
+          <a class="jr-link" href="#journal"><span class="jr-lt">Read our journal</span><span class="jr-ar"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></span></a>
           <div class="jr-arrows">
             <button type="button" class="jr-arr" data-dir="-1" aria-label="Previous stories"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></svg></button>
             <button type="button" class="jr-arr" data-dir="1" aria-label="Next stories"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></button>
@@ -1039,7 +1049,7 @@
           </div>
           <div class="jr-contact">
             <p class="jr-more">If you have any more</p>
-            <a class="jr-link" href="#journal">Contact Us<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a>
+            <a class="jr-link" href="#journal"><span class="jr-lt">Contact Us</span><span class="jr-ar"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></span></a>
           </div>
         </div>
         <div>
