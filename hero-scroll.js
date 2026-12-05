@@ -42,7 +42,7 @@
       const col = cols.firstElementChild;
       if (col) cols.style.setProperty('--hr-cw', col.offsetWidth + 'px');
       // only a short drift: a taste of a feed, not a browse through it
-      const travel = Math.min(Math.max(0, cols.offsetHeight - vh * 1.05), vh * 0.45);
+      const travel = Math.min(Math.max(0, cols.offsetHeight - vh * 1.05), vh * 0.22);
       const y = vh * 0.18 * (1 - f) - travel * easeIO(seg(p, 0.14, 1));
       const sc = 1.22 - 0.22 * easeOut(seg(p, 0.06, 0.3));
       cols.style.transform = 'translate3d(-50%,' + y.toFixed(1) + 'px,0) scale(' + sc.toFixed(4) + ')';
