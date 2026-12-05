@@ -15,8 +15,9 @@
     if (!sec) return;
     const r = sec.getBoundingClientRect(), vh = window.innerHeight;
     if (r.bottom < -vh || r.top > vh) return;
-    const range = Math.max(1, sec.offsetHeight - vh);
-    const p = clamp(-r.top / range, 0, 1);
+    // the timeline runs over the first 1.1 screens of scroll; after that the white section
+    // (which overlaps the last full screen of this one) rises over the still-pinned feed
+    const p = clamp(-r.top / (vh * 1.1), 0, 1);
     const key = p.toFixed(4) + '|' + vh + '|' + window.innerWidth;
     if (key === last) return;
     last = key;
