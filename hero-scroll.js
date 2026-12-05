@@ -1,0 +1,61 @@
+(function () {
+  // run once per page, even if the page runtime evaluates this script twice
+  if (window.__hrScrollDoc === document) return;
+  window.__hrScrollDoc = document;
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const seg = (p, a, b) => clamp((p - a) / (b - a), 0, 1);
+  const easeIn = t => t * t * t;
+  const easeOut = t => 1 - Math.pow(1 - t, 3);
+  const easeIO = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  let last = '';
+
+  function frame() {
+    requestAnimationFrame(frame);
+    const sec = document.getElementById('stage');
+    if (!sec) return;
+    const r = sec.getBoundingClientRect(), vh = window.innerHeight;
+    if (r.bottom < -vh || r.top > vh) return;
+    const range = Math.max(1, sec.offsetHeight - vh);
+    const p = clamp(-r.top / range, 0, 1);
+    const key = p.toFixed(4) + '|' + vh + '|' + window.innerWidth;
+    if (key === last) return;
+    last = key;
+
+    // 1. zoom into the headline; the line above and the buttons drop away first
+    const zoom = sec.querySelector('.hr-zoom'), kw = sec.querySelector('.hr-kw'), bw = sec.querySelector('.hr-bw');
+    const z = easeIn(seg(p, 0, 0.26));
+    if (zoom) {
+      zoom.style.transform = 'scale(' + (1 + 8 * z).toFixed(4) + ')';
+      zoom.style.opacity = (1 - seg(p, 0.13, 0.24)).toFixed(3);
+      zoom.style.filter = 'blur(' + (seg(p, 0.15, 0.26) * 10).toFixed(2) + 'px)';
+      zoom.parentElement.style.visibility = p > 0.27 ? 'hidden' : '';
+    }
+    const side = 1 - seg(p, 0.01, 0.09);
+    if (kw) kw.style.opacity = side.toFixed(3);
+    if (bw) { bw.style.opacity = side.toFixed(3); bw.style.pointerEvents = side < 0.5 ? 'none' : ''; }
+
+    // 2. the feed of images settles in behind, then scrolls up like a feed
+    const feed = sec.querySelector('.hr-feed'), cols = sec.querySelector('.hr-cols');
+    if (feed && cols) {
+      const f = easeOut(seg(p, 0.1, 0.32));
+      feed.style.opacity = f.toFixed(3);
+      const col = cols.firstElementChild;
+      if (col) cols.style.setProperty('--hr-cw', col.offsetWidth + 'px');
+      const travel = Math.max(0, cols.offsetHeight - vh * 1.05);
+      const y = vh * 0.18 * (1 - f) - travel * easeIO(seg(p, 0.16, 1));
+      const sc = 1.22 - 0.22 * easeOut(seg(p, 0.08, 0.36));
+      cols.style.transform = 'translate3d(-50%,' + y.toFixed(1) + 'px,0) scale(' + sc.toFixed(4) + ')';
+    }
+
+    // 3. text rises in over the images, a line at a time
+    const shade = sec.querySelector('.hr-shade');
+    if (shade) shade.style.opacity = easeOut(seg(p, 0.3, 0.44)).toFixed(3);
+    sec.querySelectorAll('.hr-ol > span').forEach((ln, i) => {
+      const k = easeOut(seg(p, 0.34 + i * 0.055, 0.44 + i * 0.055));
+      ln.style.opacity = k.toFixed(3);
+      ln.style.transform = 'translate3d(0,' + ((1 - k) * 34).toFixed(1) + 'px,0)';
+      ln.style.filter = 'blur(' + ((1 - k) * 8).toFixed(2) + 'px)';
+    });
+  }
+  requestAnimationFrame(frame);
+})();
