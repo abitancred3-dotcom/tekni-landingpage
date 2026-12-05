@@ -787,17 +787,6 @@
   <p class="mt-p">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
 </section>
 
-<section id="process" aria-label="More than the final post" style="position:relative;height:200vh;background:#000">
-  <div class="pt-sticky">
-    <h2 class="pt-h">More than the final post.</h2>
-    <div class="pt-line">
-      <span class="pt-lab" style="left:13.9%">Idea</span><span class="pt-lab" style="left:86.3%">Outcome</span>
-      <div class="pt-track"><span class="pt-rule"></span><span class="pt-dot" style="left:13.9%"></span><span class="pt-dot" style="left:38%"></span><span class="pt-dot" style="left:62.2%"></span><span class="pt-dot" style="left:86.3%"></span></div>
-    </div>
-    <p class="pt-sub">Share your ideas, process and everything in between.</p>
-  </div>
-</section>
-
 <section id="vc" aria-label="A social platform designed for the creative process" style="position:relative;height:640vh;background:#000">
   <div class="vc-sticky">
     <div class="vc-text">
@@ -1675,10 +1664,10 @@ class Component extends DCLogic {
         this._scrollTo(0, 1400, () => this._resetGrid());
       },
       learnMore: () => this._navTo('creatives', 0),
-      navShare: () => this._navTo('process', 0),
+      navShare: () => this._navTo('portfolio', 0),
       navInspiration: () => this._navTo('workspace', 2 / 3),
       heroInspiration: () => this._navTo('vc', 0.3),
-      heroCreate: () => this._navTo('process', 0),
+      heroCreate: () => this._navTo('customise', 0),
       heroShare: () => this._navTo('portfolio', 0),
       heroDiscover: () => this._navTo('vc', 0),
       navConnect: () => this._navTo('creatives', 0),
