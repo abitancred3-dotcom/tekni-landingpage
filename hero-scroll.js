@@ -23,12 +23,12 @@
 
     // 1. zoom into the headline; the line above and the buttons drop away first
     const zoom = sec.querySelector('.hr-zoom'), kw = sec.querySelector('.hr-kw'), bw = sec.querySelector('.hr-bw');
-    const z = easeIn(seg(p, 0, 0.26));
+    const z = easeIn(seg(p, 0, 0.22));
     if (zoom) {
       zoom.style.transform = 'scale(' + (1 + 8 * z).toFixed(4) + ')';
-      zoom.style.opacity = (1 - seg(p, 0.13, 0.24)).toFixed(3);
-      zoom.style.filter = 'blur(' + (seg(p, 0.15, 0.26) * 10).toFixed(2) + 'px)';
-      zoom.parentElement.style.visibility = p > 0.27 ? 'hidden' : '';
+      zoom.style.opacity = (1 - seg(p, 0.11, 0.2)).toFixed(3);
+      zoom.style.filter = 'blur(' + (seg(p, 0.12, 0.22) * 10).toFixed(2) + 'px)';
+      zoom.parentElement.style.visibility = p > 0.23 ? 'hidden' : '';
     }
     const side = 1 - seg(p, 0.01, 0.09);
     if (kw) kw.style.opacity = side.toFixed(3);
@@ -37,21 +37,22 @@
     // 2. the feed of images settles in behind, then scrolls up like a feed
     const feed = sec.querySelector('.hr-feed'), cols = sec.querySelector('.hr-cols');
     if (feed && cols) {
-      const f = easeOut(seg(p, 0.1, 0.32));
+      const f = easeOut(seg(p, 0.08, 0.26));
       feed.style.opacity = f.toFixed(3);
       const col = cols.firstElementChild;
       if (col) cols.style.setProperty('--hr-cw', col.offsetWidth + 'px');
-      const travel = Math.max(0, cols.offsetHeight - vh * 1.05);
-      const y = vh * 0.18 * (1 - f) - travel * easeIO(seg(p, 0.16, 1));
-      const sc = 1.22 - 0.22 * easeOut(seg(p, 0.08, 0.36));
+      // only a short drift: a taste of a feed, not a browse through it
+      const travel = Math.min(Math.max(0, cols.offsetHeight - vh * 1.05), vh * 0.45);
+      const y = vh * 0.18 * (1 - f) - travel * easeIO(seg(p, 0.14, 1));
+      const sc = 1.22 - 0.22 * easeOut(seg(p, 0.06, 0.3));
       cols.style.transform = 'translate3d(-50%,' + y.toFixed(1) + 'px,0) scale(' + sc.toFixed(4) + ')';
     }
 
     // 3. text rises in over the images, a line at a time
     const shade = sec.querySelector('.hr-shade');
-    if (shade) shade.style.opacity = easeOut(seg(p, 0.3, 0.44)).toFixed(3);
+    if (shade) shade.style.opacity = easeOut(seg(p, 0.22, 0.32)).toFixed(3);
     sec.querySelectorAll('.hr-ol > span').forEach((ln, i) => {
-      const k = easeOut(seg(p, 0.34 + i * 0.055, 0.44 + i * 0.055));
+      const k = easeOut(seg(p, 0.24 + i * 0.028, 0.31 + i * 0.028));
       ln.style.opacity = k.toFixed(3);
       ln.style.transform = 'translate3d(0,' + ((1 - k) * 34).toFixed(1) + 'px,0)';
       ln.style.filter = 'blur(' + ((1 - k) * 8).toFixed(2) + 'px)';
