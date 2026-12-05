@@ -18,7 +18,7 @@
     // the timeline runs over the first 1.1 screens of scroll; after that the white section
     // (which overlaps the last full screen of this one) rises over the still-pinned feed
     const p = clamp(-r.top / (vh * 1.1), 0, 1);
-    const key = p.toFixed(4) + '|' + vh + '|' + window.innerWidth;
+    const key = p.toFixed(4) + '|' + r.top.toFixed(1) + '|' + vh + '|' + window.innerWidth;
     if (key === last) return;
     last = key;
 
@@ -52,6 +52,16 @@
     // 3. text rises in over the images, a line at a time
     const shade = sec.querySelector('.hr-shade');
     if (shade) shade.style.opacity = easeOut(seg(p, 0.22, 0.32)).toFixed(3);
+    // as the white section rises, the text sinks away and fades out completely before it is reached
+    const meet = document.getElementById('meet');
+    const mt = meet ? meet.getBoundingClientRect().top : vh;
+    const away = clamp((vh * 0.92 - mt) / (vh * 0.4), 0, 1);
+    const ol = sec.querySelector('.hr-over');
+    if (ol) {
+      ol.style.opacity = (1 - away).toFixed(3);
+      ol.style.transform = 'translateY(' + (away * vh * 0.12).toFixed(1) + 'px)';
+      ol.style.visibility = away >= 1 ? 'hidden' : '';
+    }
     sec.querySelectorAll('.hr-ol > span').forEach((ln, i) => {
       const k = easeOut(seg(p, 0.24 + i * 0.028, 0.31 + i * 0.028));
       ln.style.opacity = k.toFixed(3);
