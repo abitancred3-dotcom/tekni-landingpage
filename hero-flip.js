@@ -13,8 +13,18 @@
     const a = document.getElementById('hr-f1'), b = document.getElementById('hr-f2');
     if (!a || !b) return;
     i = n;
+    lockFirst(a);
     [a, b].forEach(function (el, k) {
       const box = el.parentElement;
+      if (k === 0) {
+        // line 1: "Your" stays put; the box keeps the width of "Journey" and longer words run on to the right
+        el.textContent = SEQ[n][k];
+        if (!reduce && el.animate) el.animate([
+          { opacity: 0, transform: 'translate3d(0,0.32em,0) rotateX(-75deg)' },
+          { opacity: 1, transform: 'none' }
+        ], { duration: 300, easing: 'cubic-bezier(0.16,1,0.3,1)', fill: 'backwards' });
+        return;
+      }
       const w0 = box.getBoundingClientRect().width;
       el.textContent = SEQ[n][k];
       box.style.width = '';
@@ -26,6 +36,16 @@
         { opacity: 1, transform: 'none' }
       ], { duration: 300, delay: k * 45, easing: 'cubic-bezier(0.16,1,0.3,1)', fill: 'backwards' });
     });
+  }
+  // fix the first word's box at the width of "Journey" (in em, so it scales with the heading)
+  function lockFirst(a) {
+    const box = a.parentElement;
+    if (box.dataset.locked) return;
+    const fs = parseFloat(getComputedStyle(box).fontSize) || 1;
+    box.style.width = (box.getBoundingClientRect().width / fs).toFixed(4) + 'em';
+    box.style.textAlign = 'left';
+    box.style.whiteSpace = 'nowrap';
+    box.dataset.locked = '1';
   }
   function tick() {
     show((i + 1) % SEQ.length);
