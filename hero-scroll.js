@@ -54,7 +54,7 @@
     sec.querySelectorAll('.hr-ol > span').forEach((ln, i) => {
       const k = easeOut(seg(p, 0.24 + i * 0.028, 0.31 + i * 0.028));
       ln.style.opacity = k.toFixed(3);
-      ln.style.transform = 'translate3d(0,' + ((1 - k) * 34).toFixed(1) + 'px,0)';
+      ln.style.transform = 'translateY(' + ((1 - k) * 34).toFixed(1) + 'px)';
       ln.style.filter = 'blur(' + ((1 - k) * 8).toFixed(2) + 'px)';
     });
   }
