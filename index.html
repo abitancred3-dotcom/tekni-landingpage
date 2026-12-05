@@ -22,6 +22,7 @@
 <script src="./nav-bar.js?v=8fe02f6eb8"></script>
 <script src="./journal-faq.js?v=4b54e9858a"></script>
 <script src="./hero-scroll.js?v=39e85b73d8"></script>
+<script src="./globe-scroll.js?v=14849eedda"></script>
 <style>
   :root{
     --font-heading:"Figtree",system-ui,sans-serif; --font-body:"Figtree",system-ui,sans-serif;
@@ -747,10 +748,17 @@
   .hr-ol{margin:0;max-width:22em;text-align:center;font-size:clamp(24px,3.15vw,58px);font-weight:400;line-height:1.2;letter-spacing:-0.015em;color:#fff}
   .hr-ol > span{display:block;opacity:0;will-change:transform,opacity,filter}
   .hr-ol b{font-weight:700}
-  #meet{position:relative;z-index:4;margin-top:-45vh;background:#f6f6f6;color:#0b0b0b;border-radius:clamp(26px,3.4vw,60px);min-height:70vh;padding:clamp(40px,5vw,90px) clamp(22px,4.4vw,80px);box-sizing:border-box}
-  .mt-h{margin:0;max-width:16em;font-size:clamp(30px,3.3vw,62px);font-weight:400;line-height:1.12;letter-spacing:-0.02em;color:#0b0b0b}
-  .mt-h b{font-weight:700}
-  .mt-p{margin:clamp(14px,1.4vw,24px) 0 0;max-width:34em;font-size:clamp(15px,1.05vw,19px);line-height:1.6;color:#4a4a4a}
+  #meet{position:relative;z-index:4;margin-top:-45vh;height:230vh;background:#f6f6f6;color:#0b0b0b;border-radius:clamp(26px,3.4vw,60px)}
+  .mt-sticky{position:sticky;top:0;height:100vh;min-height:560px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(24px,4vw,72px);padding:0 clamp(22px,6vw,120px);box-sizing:border-box;overflow:hidden}
+  .mt-globe{justify-self:center;width:min(38vw,70vh);aspect-ratio:1;display:block}
+  .mt-copy{max-width:23em}
+  .mt-p{margin:0;font-size:clamp(18px,1.75vw,32px);font-weight:400;line-height:1.24;letter-spacing:-0.01em;color:#0b0b0b}
+  .mt-p + .mt-p{margin-top:1.1em}
+  @media (max-aspect-ratio:1/1){
+    .mt-sticky{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:center;gap:clamp(20px,5vh,40px);padding:0 24px}
+    .mt-globe{width:min(74vw,46vh)}
+    .mt-p{font-size:clamp(17px,4.8vw,24px)}
+  }
   @media (max-aspect-ratio:1/1){
     .hr-cols{width:calc(100vw - 32px);grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
     .hr-col{gap:12px}
@@ -782,9 +790,14 @@
   <div class="hr-over"><p class="hr-ol"><span>Lorem ipsum dolor sit amet,</span><span>consectetur <b>adipiscing elit</b></span><span>sed do eiusmod tempor incididunt</span><span>ut labore et <b>dolore magna</b>,</span><span><b>aliqua</b> and <b>ut enim</b>.</span></p></div>
  </div>
 </section>
-<section id="meet" aria-label="Lorem ipsum">
-  <h2 class="mt-h">Lorem ipsum <b>dolor sit</b> amet consectetur.</h2>
-  <p class="mt-p">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+<section id="meet" aria-label="Tekni celebrates the journey">
+  <div class="mt-sticky">
+    <canvas class="mt-globe" id="mt-globe" aria-hidden="true"></canvas>
+    <div class="mt-copy">
+      <p class="mt-p">In a world that celebrates the finished product, Tekni celebrates the journey.</p>
+      <p class="mt-p">A social platform for creatives to share ideas, explore processes and connect through creativity.</p>
+    </div>
+  </div>
 </section>
 
 <section id="vc" aria-label="A social platform designed for the creative process" style="position:relative;height:640vh;background:#000">
