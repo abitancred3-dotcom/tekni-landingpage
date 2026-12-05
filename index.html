@@ -21,7 +21,6 @@
 <script src="./portfolio-scroll.js?v=f2e9dc68cb"></script>
 <script src="./nav-bar.js?v=8fe02f6eb8"></script>
 <script src="./journal-faq.js?v=4b54e9858a"></script>
-<script src="./hero-flip.js?v=335adfd4e0"></script>
 <style>
   :root{
     --font-heading:"Figtree",system-ui,sans-serif; --font-body:"Figtree",system-ui,sans-serif;
@@ -1105,7 +1104,7 @@
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
   _startLogoFlip() {
-    // retired: the hero is now "Your Journey Matters" with a hover flip (hero-flip.js)
+    // retired: the hero is now a static "Your Journey Matters"
     clearTimeout(window.__hrCycleT);
   }
   _navTo(id, frac) {
