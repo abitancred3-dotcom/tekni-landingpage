@@ -51,7 +51,10 @@
 
     // 3. text rises in over the images, a line at a time
     const shade = sec.querySelector('.hr-shade');
-    if (shade) shade.style.opacity = easeOut(seg(p, 0.22, 0.32)).toFixed(3);
+    const sh = easeOut(seg(p, 0.22, 0.32));
+    if (shade) shade.style.opacity = sh.toFixed(3);
+    // the whole grid softens into a blur as the text comes in, so the words sit clearly on top
+    if (feed) feed.style.filter = sh > 0.001 ? 'blur(' + (sh * 12).toFixed(2) + 'px)' : '';
     // as the white section rises, the text sinks away and fades out completely before it is reached
     const meet = document.getElementById('meet');
     const mt = meet ? meet.getBoundingClientRect().top : vh;
