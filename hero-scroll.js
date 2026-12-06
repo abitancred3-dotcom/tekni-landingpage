@@ -53,8 +53,9 @@
     const shade = sec.querySelector('.hr-shade');
     const sh = easeOut(seg(p, 0.22, 0.32));
     if (shade) shade.style.opacity = sh.toFixed(3);
-    // the whole grid softens into a blur as the text comes in, so the words sit clearly on top
-    if (feed) feed.style.filter = sh > 0.001 ? 'blur(' + (sh * 12).toFixed(2) + 'px)' : '';
+    // the grid is blurred from the moment it appears, so the text always sits clearly on top
+    const bl = easeOut(seg(p, 0.08, 0.2));
+    if (feed) feed.style.filter = bl > 0.001 ? 'blur(' + (bl * 9).toFixed(2) + 'px)' : '';
     // as the white section rises, the text sinks away and fades out completely before it is reached
     const meet = document.getElementById('meet');
     const mt = meet ? meet.getBoundingClientRect().top : vh;
