@@ -23,11 +23,13 @@
 
   let last = '';
   function draw(cv, spin, gather) {
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
-    const W = cv.clientWidth;
+    // crisp: the canvas is sized to whole CSS pixels inside its frame and backed at the full device pixel ratio
+    const dpr = Math.min(3, window.devicePixelRatio || 1);
+    const box = cv.parentElement;
+    const W = Math.floor(box ? box.getBoundingClientRect().width : cv.clientWidth);
     if (!W) return;
     const px = Math.round(W * dpr);
-    if (cv.width !== px) { cv.width = px; cv.height = px; }
+    if (cv.width !== px) { cv.width = px; cv.height = px; cv.style.width = W + 'px'; cv.style.height = W + 'px'; }
     const ctx = cv.getContext('2d');
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, px, px);
@@ -50,11 +52,13 @@
         if (r2 < 0.74 && isLand(lat, lon)) continue;
         const k = clamp((gather - sd[2] * 0.35) / 0.65, 0, 1), e = easeOut(k);
         if (e <= 0.001) continue;
-        const sz = cell * (0.62 + 0.24 * z) * (0.4 + 0.6 * e);
+        // snap each square to whole device pixels so its edges stay sharp
+        const sz = Math.max(1, Math.round(cell * (0.62 + 0.24 * z) * (0.4 + 0.6 * e)));
         const gx = cx + x * R + sd[0] * R * (1 - e), gy = cy + y * R + sd[1] * R * (1 - e);
+        const lx = Math.round(gx - sz / 2), ly = Math.round(gy - sz / 2);
         const rr = sz * 0.24;
         ctx.beginPath();
-        if (ctx.roundRect) ctx.roundRect(gx - sz / 2, gy - sz / 2, sz, sz, rr); else ctx.rect(gx - sz / 2, gy - sz / 2, sz, sz);
+        if (ctx.roundRect) ctx.roundRect(lx, ly, sz, sz, rr); else ctx.rect(lx, ly, sz, sz);
         ctx.fill();
       }
     }
@@ -70,7 +74,7 @@
     const p = clamp(-r.top / Math.max(1, sec.offsetHeight - vh), 0, 1);
     // New Zealand (~172°E) comes round to the centre halfway through the section
     const spin = (32 + 200 * p + 40 * gather) * Math.PI / 180;
-    const key = gather.toFixed(4) + '|' + spin.toFixed(4) + '|' + cv.clientWidth;
+    const key = gather.toFixed(4) + '|' + spin.toFixed(4) + '|' + (cv.parentElement ? cv.parentElement.clientWidth : 0) + '|' + window.devicePixelRatio;
     if (key === last) return;
     last = key;
     draw(cv, spin, gather);
